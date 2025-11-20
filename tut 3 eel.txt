@@ -1,0 +1,71 @@
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char customer[50], restaurant[50], payment[10];
+    char itemNames[10][50];
+    float itemPrices[10];
+    int itemQtys[10];
+    int numItems, day, month, year, hour, minute;
+    float subtotal = 0, discount = 0, deliveryFee = 40, packagingCharge = 15, gst, total;
+
+    printf("Enter date (dd mm yyyy): ");
+    scanf("%d %d %d", &day, &month, &year);
+
+    printf("Enter time (hh mm): ");
+    scanf("%d %d", &hour, &minute);
+
+    printf("Enter customer name: ");
+    scanf(" %[^\n]", customer);
+
+    printf("Enter restaurant name: ");
+    scanf(" %[^\n]", restaurant);
+
+    printf("Enter number of items: ");
+    scanf("%d", &numItems);
+
+    for (int i = 0; i < numItems; i++) {
+        printf("Enter item %d name: ", i+1);
+        scanf(" %[^\n]", itemNames[i]);
+
+        printf("Enter price: ");
+        scanf("%f", &itemPrices[i]);
+
+        printf("Enter quantity: ");
+        scanf("%d", &itemQtys[i]);
+
+        subtotal += itemPrices[i] * itemQtys[i];
+    }
+
+    printf("Enter discount amount: ");
+    scanf("%f", &discount);
+
+    printf("Enter payment method (Cash/Card/UPI): ");
+    scanf("%s", payment);
+
+    gst = 0.05 * (subtotal - discount + deliveryFee + packagingCharge);
+    total = subtotal - discount + deliveryFee + packagingCharge + gst;
+
+    // Print Bill
+    printf("\n---- %s Bill ----\n", restaurant);
+    printf("Date: %02d-%02d-%d\n", day, month, year);
+    printf("Time: %02d:%02d\n", hour, minute);
+    printf("Customer: %s\n", customer);
+    printf("----------------------------\n");
+    for (int i = 0; i < numItems; i++) {
+        printf("%d. %s x %d: ₹%.2f\n", i+1, itemNames[i], itemQtys[i], itemPrices[i] * itemQtys[i]);
+    }
+    printf("----------------------------\n");
+    printf("Subtotal: ₹%.2f\n", subtotal);
+    printf("Discount: -₹%.2f\n", discount);
+    printf("Delivery Fee: ₹%.2f\n", deliveryFee);
+    printf("Packaging: ₹%.2f\n", packagingCharge);
+    printf("GST (5%%): ₹%.2f\n", gst);
+    printf("----------------------------\n");
+    printf("TOTAL: ₹%.2f\n", total);
+    printf("Payment: %s\n", payment);
+    printf("----------------------------\n");
+    printf("Thank you for ordering!\n");
+
+    return 0;
+}
